@@ -1,0 +1,6 @@
+{
+  "name": "CareTrail",
+  "description": "The medical record that travels with the patient — Continuity of care across hospitals with 30-second doctor briefings, OCR/voice capture, allergy clash protection, and 6-language support.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
