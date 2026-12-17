@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Tamil', system-ui, sans-serif;
+    /* Textured sky-blue canvas inspired by crisp neo-brutalist comic dashboards */
+    background-color: #7cc9f2;
+    background-image:
+      radial-gradient(rgba(15, 23, 42, 0.14) 1.25px, transparent 1.25px),
+      radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+      linear-gradient(180deg, #87d2f7 0%, #6fc2ee 50%, #83cff5 100%);
+    background-size: 20px 20px, 40px 40px, 100% 100%;
+    background-position: 0 0, 10px 10px, 0 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Oriya', 'Noto Sans Tamil', system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Neo-Brutalist Surfaces & Crisp Offset Shadows */
+.neo-card {
+  border: 2px solid #0f172a;
+  border-radius: 1rem;
+  box-shadow: 5px 5px 0px #0f172a;
+}
+
+.neo-card-sm {
+  border: 2px solid #0f172a;
+  border-radius: 0.875rem;
+  box-shadow: 3px 3px 0px #0f172a;
+}
+
+.neo-card-cream {
+  background-color: #fff9e6;
+}
+
+.neo-card-yellow {
+  background-color: #fde68a;
+}
+
+.neo-card-pink {
+  background-color: #fbcfe8;
+}
+
+.neo-card-cyan {
+  background-color: #e0f2fe;
+}
+
+.neo-card-mint {
+  background-color: #d1fae5;
+}
+
+.neo-btn {
+  border: 2px solid #0f172a;
+  box-shadow: 3px 3px 0px #0f172a;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.neo-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #0f172a;
+}
+
+.neo-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0f172a;
+}
+
+/* Staggered One-by-One Scroll-Reveal Animations */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(30px) scale(0.98);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Animated Graph Connections & Moving Flow Arrows */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes dash-flow-reverse {
+  to {
+    stroke-dashoffset: 40;
+  }
+}
+
+@keyframes arrow-nudge {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes subtle-pulse-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes flow-dot {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+.animate-flow-dot {
+  animation: flow-dot 1.6s linear infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 7 5;
+  animation: dash-flow 1.15s linear infinite;
+}
+
+.animate-dash-danger {
+  stroke-dasharray: 8 5;
+  animation: dash-flow 0.7s linear infinite;
+}
+
+.animate-arrow-nudge {
+  animation: arrow-nudge 1.3s ease-in-out infinite;
+}
+
+.animate-pulse-node {
+  animation: subtle-pulse-ring 2s ease-in-out infinite;
+}
+
+@keyframes chart-draw-line {
+  from {
+    stroke-dashoffset: 900;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chart-fade-area {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes chart-marker-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.chart-draw-line {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 0;
+  animation: chart-draw-line 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.chart-fade-area {
+  animation: chart-fade-area 0.55s ease-out forwards;
+}
+
+.chart-marker-in {
+  opacity: 0;
+  animation: chart-marker-in 0.35s ease-out forwards;
+}
+
+/* Starburst Sticker Badge (like "ROOT CAUSE FOUND!") */
+.starburst-sticker {
+  clip-path: polygon(
+    50% 0%, 58% 15%, 74% 5%, 73% 22%, 91% 18%, 83% 34%, 100% 38%, 87% 50%,
+    99% 63%, 82% 66%, 89% 83%, 72% 79%, 73% 96%, 57% 86%, 49% 100%, 42% 85%,
+    25% 96%, 27% 79%, 9% 83%, 17% 67%, 0% 62%, 13% 50%, 1% 37%, 18% 34%,
+    10% 17%, 27% 22%, 27% 5%, 42% 15%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-dash-flow,
+  .animate-dash-danger,
+  .animate-arrow-nudge,
+  .animate-pulse-node,
+  .animate-flow-dot,
+  .chart-draw-line,
+  .chart-fade-area,
+  .chart-marker-in {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Bold Neo-Brutalist Color-Coded Action Buttons */
+.btn-save {
+  @apply bg-emerald-400 hover:bg-emerald-300 text-slate-950 border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] font-extrabold transition-all duration-150;
+}
+.btn-briefing {
+  @apply bg-indigo-500 hover:bg-indigo-400 text-white border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] font-extrabold transition-all duration-150;
+}
+.btn-capture {
+  @apply bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] font-extrabold transition-all duration-150;
+}
+.btn-emergency {
+  @apply bg-rose-500 hover:bg-rose-400 text-white border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] font-extrabold transition-all duration-150;
+}
+.btn-qr {
+  @apply bg-violet-500 hover:bg-violet-400 text-white border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] font-extrabold transition-all duration-150;
+}
+.btn-pharmacy {
+  @apply bg-sky-400 hover:bg-sky-300 text-slate-950 border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] font-extrabold transition-all duration-150;
+}
+.btn-whatsapp {
+  @apply bg-teal-400 hover:bg-teal-300 text-slate-950 border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] font-extrabold transition-all duration-150;
+}
+.btn-demo {
+  @apply bg-pink-400 hover:bg-pink-300 text-slate-950 border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] font-extrabold transition-all duration-150;
+}
+.btn-cloud {
+  @apply bg-cyan-300 hover:bg-cyan-200 text-slate-950 border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] font-extrabold transition-all duration-150;
+}
+.btn-ai {
+  @apply bg-fuchsia-400 hover:bg-fuchsia-300 text-slate-950 border-2 border-slate-950 shadow-[3px_3px_0px_#0f172a] font-extrabold transition-all duration-150;
+}
+
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+}
